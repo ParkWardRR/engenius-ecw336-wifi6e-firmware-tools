@@ -1,0 +1,22 @@
+[package]
+name = "ecw336"
+version = "0.1.0"
+edition = "2021"
+license = "BlueOak-1.0.0"
+repository = "https://github.com/ParkWardRR/engenius-ecw336-wifi6e-firmware-tools"
+authors = ["ParkWardRR"]
+description = "Firmware and bootloader tooling for the EnGenius ECW336 (Wi-Fi 6E, Senao ap-hk01-c6, IPQ8072A): header inspection, Code27 serials, u-boot env checks, MTD layout, UART recovery notes."
+categories = ["command-line-utilities", "embedded"]
+keywords = ["engenius", "senao", "ecw336", "ipq807x", "firmware"]
+
+[[bin]]
+name = "ecw336"
+path = "src/main.rs"
+
+[lib]
+name = "ecw336"
+path = "src/lib.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1

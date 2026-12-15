@@ -1,0 +1,18 @@
+# Rust
+**/target/
+**/*.rs.bk
+# Go
+/go/pelegrun
+*.test
+# Zig
+**/zig-out/
+**/.zig-cache/
+# OS / editor
+.DS_Store
+*.swp
+# stray firmware images (never commit vendor firmware); keep test fixtures + screenshots
+*.bin
+!**/testdata/*.bin
+dist/
+# local working data: device dumps, fleet-specific notes, internal snapshots (never publish)
+local/
