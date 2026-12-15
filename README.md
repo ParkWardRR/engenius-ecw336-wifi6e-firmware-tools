@@ -132,12 +132,39 @@ $ sha256sum -c SHA256SUMS --ignore-missing
 $ chmod +x ecw336-x86_64-unknown-linux-musl
 ```
 
-Targets: `x86_64-unknown-linux-musl` (static), `aarch64-unknown-linux-gnu`,
-`aarch64-apple-darwin`, `x86_64-apple-darwin`. macOS binaries are unsigned —
-`xattr -d com.apple.quarantine <file>` if you fetch them with a browser.
+Targets: `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`,
+`armv7-unknown-linux-musleabihf`, `arm-unknown-linux-musleabihf` (all static),
+`aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-apple-darwin`. macOS
+binaries are unsigned — `xattr -d com.apple.quarantine <file>` if you fetch them
+with a browser.
+
+### Raspberry Pi OS
+
+A Pi with a USB-TTL adapter in it is the natural machine for this work, so it is
+supported out of the box. The Pi builds are **statically linked**: the same file
+runs on bullseye, bookworm and trixie, with nothing to install and no glibc
+version to match.
+
+```console
+$ R=https://github.com/ParkWardRR/engenius-ecw336-wifi6e-firmware-tools/releases/latest/download
+$ case "$(uname -m)" in \
+    aarch64) T=aarch64-unknown-linux-musl ;; \
+    armv7l)  T=armv7-unknown-linux-musleabihf ;; \
+    armv6l)  T=arm-unknown-linux-musleabihf ;; \
+  esac
+$ curl -LO $R/ecw336-$T && curl -LO $R/SHA256SUMS
+$ sha256sum -c SHA256SUMS --ignore-missing
+$ chmod +x ecw336-$T
+$ ./ecw336-$T uart
+```
+
+`uname -m` reports `aarch64` on the 64-bit image, `armv7l` on the 32-bit image
+for a Pi 2–5, and `armv6l` on a Pi 1 / Zero / Zero W.
 
 From source: `cargo build --release` (no dependencies outside the standard
-library). `scripts/dist.sh` builds the release matrix.
+library). `scripts/dist.sh` builds the release matrix, including the three static
+Pi targets — they need no cross toolchain, because with no C dependencies
+rustup's self-contained musl targets link with the bundled `rust-lld`.
 
 ## Hardware reference
 
@@ -174,7 +201,8 @@ not recover the env.
 
 Full detail — MTD table, env semantics, the UART session notes — is in
 [`docs/USAGE.md`](docs/USAGE.md) and [`docs/UART.md`](docs/UART.md). Read
-[`SAFETY.md`](SAFETY.md) before touching hardware.
+[`SAFETY.md`](SAFETY.md) before touching hardware, and
+[`ROADMAP.md`](ROADMAP.md) for what is coming, what isn't, and the known gaps.
 
 ## No re-head here, by design
 

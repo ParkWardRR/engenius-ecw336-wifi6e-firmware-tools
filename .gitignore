@@ -20,3 +20,6 @@ local/
 /dist/
 /target-musl/
 /target-cross/
+/target-mac/
+/target-pi/
+/dist-mac/
