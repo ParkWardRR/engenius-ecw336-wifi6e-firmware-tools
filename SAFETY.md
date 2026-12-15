@@ -61,7 +61,15 @@ unit:
   lying.** A wedged recorder replaying a stale buffer produced a convincing fake
   at 42× line rate.
 - **Prove both directions.** A climbing `rx` only proves the board's TX. Send a
-  bare CR and require `IPQ807x# ` — note the prompt, not the ap-hk07 `(IPQ) #`.
+  bare CR and require a login banner or the u-boot prompt back. Do not use the
+  prompt string to identify the board — see below.
+
+**The prompt is a u-boot-generation trait, not a board identity.** `IPQ807x# `
+is not an ECW336 tell: an EWS377AP-FIT on the same bench printed it 44 times and
+`(IPQ) #` not once. Identify the board from the u-boot banner
+(`2016.01-ECW336` vs `2016.01-EWS377AP-FIT` / `-ECW230`) or from
+`Platform Name:` (`ap-hk01-c6` vs `ap-hk07`). The DT `model` string reads
+`IPQ8074/AP-HK07` on both and is worthless here.
 
 And the inverse error: `carrier = 0` on the provisioning NIC plus a silent
 console is equally consistent with "unpowered" and "powered, cable loose,

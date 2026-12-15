@@ -35,6 +35,7 @@ pub mod header;
 pub mod mtd;
 pub mod recovery;
 pub mod serial;
+pub mod uart;
 pub mod ubi;
 
 /// Crate-wide error type.

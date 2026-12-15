@@ -6,7 +6,7 @@
 use std::process::ExitCode;
 
 use ecw336::header::{self, Product};
-use ecw336::{env, mtd, recovery, serial, ubi};
+use ecw336::{env, mtd, recovery, serial, uart, ubi};
 
 const PELEGRUN: &str =
     "https://github.com/ParkWardRR/pelegrun-engenius-ews377-ecw230-firmware-tools";
@@ -20,7 +20,8 @@ USAGE:
   ecw336 verify-ubi <factory.ubi> [--board <name>[,<name>...]]
   ecw336 envcheck   <printenv.txt> [--strict]     # completeness, identity, A/B slot
   ecw336 mtd        [--backup]                    # verified NAND layout
-  ecw336 recovery                                 # console, boot menu, UART notes
+  ecw336 uart                                     # console hookup, pinouts, a first session
+  ecw336 recovery                                 # boot menu, env restore, red herrings
   ecw336 serial     [--prefix PPPP] [--seq N | --suffix SSSS] [--model <CODE|NAME>]
   ecw336 snextra    [--prefix PPPP] [--seq N | --suffix SSSS] [--model <CODE|NAME>]
   ecw336 check      <serial12>                    # validity + factory shape
@@ -67,6 +68,10 @@ fn main() -> ExitCode {
         "verify-ubi" => cmd_verify_ubi(rest),
         "envcheck" => cmd_envcheck(rest),
         "mtd" => cmd_mtd(rest),
+        "uart" => {
+            print!("{}", uart::render());
+            Ok(())
+        }
         "recovery" => {
             print!("{}", recovery::render());
             Ok(())

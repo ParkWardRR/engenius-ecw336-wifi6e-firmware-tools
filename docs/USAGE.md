@@ -124,7 +124,8 @@ different namespaces:
 |---|---|---|---|
 | board (`compatible`) | `ap-hk07` | `ap-hk07` | **`ap-hk01-c6`** |
 | RAM | 1 GiB | 512 MiB | 1 GiB |
-| u-boot | 2.0.0, `=>`, 5 s "press a key" | 2016.01 V2.1.0, `IPQ807x#`, menu — press `4` | **2016.01-ECW336 V1.0.0** (Jun 2022), `IPQ807x#`, same menu — `4`+CR, ~2 s |
+| u-boot | 2.0.0, `=>`, 5 s "press a key" | 2016.01 V2.1.0, banner `EWS377AP-FIT`, menu — press `4` | **2016.01-ECW336 V1.0.0** (Jun 2022), banner `ECW336`, same menu — `4`+CR, ~2 s |
+| prompt | `=>` | `IPQ807x# ` | `IPQ807x# ` — same string, so it identifies the u-boot, **not** the board |
 | MAC source | ART | u-boot env + `cert`; ART has placeholders | **env `ethaddr` ONLY** — u-boot reports the ART copy invalid |
 | Stock console | — | password-protected; documented `admin` rejected | `askfirst` → `login:`; no known password on a used unit |
 | `rootfsname` | present | absent (healthy) | absent (healthy) |
@@ -191,11 +192,15 @@ from NAND without a slot it recognises.
 
 ### Console and recovery notes
 
-`ecw336 recovery` prints the bench notes — the `IPQ807x# ` prompt (never
-`(IPQ) #`), `4`+CR for the CLI, `9`/`e` as unreachable keys, one reader per tty,
-RAM-only `setenv` until `saveenv`, the stale-clock check-in error, and the open
-onboarding BSS to scan for after every reset. They are in the terminal on
-purpose: that is where the mistake gets made.
+`ecw336 uart` prints how to get a console — adapter and wiring, the per-board
+pin orders, the checks that tell a wiring fault from a lying capture from a dead
+board, how to tell this board from an ap-hk07 one, and a read-only first session
+in three phases. `ecw336 recovery` prints the way back out: `4`+CR for the CLI,
+`9`/`e` as unreachable keys, restoring the env from your own capture, TFTP option
+`2`, RAM-only `setenv` until `saveenv`, the stale-clock check-in error, and the
+open onboarding BSS to scan for after every reset. They are in the terminal on
+purpose: that is where the mistake gets made. The long form is
+[`docs/UART.md`](UART.md).
 
 On this family UART is not the fallback, it is the **only** way in — the ECW
 cloud firmware exposes no usable shell, so every env change starts at the
